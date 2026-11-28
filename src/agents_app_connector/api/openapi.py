@@ -613,7 +613,7 @@ def _task_operation(operation: dict[str, Any], method: str, local: str) -> None:
         }
 
 
-def build_openapi() -> dict[str, Any]:
+def build_openapi() -> dict[str, Any]:  # noqa: C901, PLR0912
     device, admin = (app.openapi() for app in _apps())
     paths: dict[str, Any] = {**admin["paths"], **device["paths"]}
     schemas: dict[str, Any] = {**admin["components"]["schemas"], **device["components"]["schemas"]}

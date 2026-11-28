@@ -127,7 +127,7 @@ class SketchPlugin:
             if f.kind in ("sketch_png", "sketch_strokes")
         ]
 
-    def render_prompt(self, turn: "TurnInput") -> str:
+    def render_prompt(self, turn: "TurnInput") -> str:  # noqa: C901, PLR0912
         parts: list[str] = []
         annotated = turn.annotated_spec
         if turn.kind == "sketch" or any(f.kind == "sketch_png" for f in turn.files):

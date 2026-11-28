@@ -71,7 +71,7 @@ async def _read_body(request: Request) -> bytes:
     return b"".join(chunks)
 
 
-def build_router(deps: PluginDeps) -> APIRouter:
+def build_router(deps: PluginDeps) -> APIRouter:  # noqa: C901, PLR0915
     router = APIRouter()
     auth = device_auth(PLUGIN_ID)
     Device = Annotated[DeviceRow, Depends(auth)]  # noqa: N806

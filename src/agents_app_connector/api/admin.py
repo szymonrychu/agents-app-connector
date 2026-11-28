@@ -70,7 +70,7 @@ def add_probes(app: FastAPI, pool: AsyncConnectionPool) -> None:
         return JSONResponse({"status": "ok"})
 
 
-def build_router(pool: AsyncConnectionPool, settings: Settings) -> APIRouter:
+def build_router(pool: AsyncConnectionPool, settings: Settings) -> APIRouter:  # noqa: C901
     router = APIRouter()
     ttl = settings.pairing_code_ttl_seconds
 

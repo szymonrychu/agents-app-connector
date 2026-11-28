@@ -116,7 +116,7 @@ class Parts:
         return out
 
 
-async def _read_parts(form: FormData, meta: SketchMeta, settings: Settings) -> Parts:
+async def _read_parts(form: FormData, meta: SketchMeta, settings: Settings) -> Parts:  # noqa: C901
     count = len(meta.pages)
     if count > settings.max_pages:
         raise ApiError(422, "invalid_request", f"meta.pages: at most {settings.max_pages} pages")
@@ -301,7 +301,7 @@ def _event_json(row: events.EventRow) -> dict:
     }
 
 
-def build_router(deps: PluginDeps) -> APIRouter:
+def build_router(deps: PluginDeps) -> APIRouter:  # noqa: C901, PLR0915
     router = APIRouter()
     settings = deps.settings
     pool = deps.pool
@@ -322,7 +322,7 @@ def build_router(deps: PluginDeps) -> APIRouter:
         }
 
     @router.post("/sketches")
-    async def upload(request: Request, device: Device) -> JSONResponse:
+    async def upload(request: Request, device: Device) -> JSONResponse:  # noqa: C901, PLR0912, PLR0915
         max_files = settings.max_pages * (3 + settings.max_regions_per_page)
         async with request.form(
             max_files=max_files, max_fields=1, max_part_size=settings.max_meta_bytes

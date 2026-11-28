@@ -14,7 +14,7 @@ MAX_PIXELS = 8000 * 8000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 
 
-def validate_png(
+def validate_png(  # noqa: C901
     data: bytes, *, max_long_edge: int, min_edge: int, max_bytes: int
 ) -> tuple[int, int]:
     """Return (width, height) of a fully decodable PNG, or raise ApiError."""

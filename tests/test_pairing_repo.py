@@ -9,6 +9,8 @@ import pytest
 
 from agents_app_connector.db import device_tokens, devices, pairing
 
+pytestmark = pytest.mark.critical
+
 MIGRATION = (
     Path(__file__).resolve().parent.parent
     / "src/agents_app_connector/migrations/0003_pairing_codes.sql"

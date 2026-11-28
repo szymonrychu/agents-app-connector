@@ -8,6 +8,8 @@ from helpers import PREFIX, bearer
 
 from agents_app_connector.db import devices, pairing
 
+pytestmark = pytest.mark.critical
+
 
 async def code_for(conn, name="boox", ttl=600):
     dev = await devices.create(conn, "sketch", name)

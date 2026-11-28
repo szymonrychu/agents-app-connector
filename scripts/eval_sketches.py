@@ -218,7 +218,7 @@ def _norm(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
 
 
-def rebase_layout(layout: dict, base_md: str, spec: dict) -> dict:
+def rebase_layout(layout: dict, base_md: str, spec: dict) -> dict:  # noqa: C901
     """The item layout with the line ids of the model-written base version: L<k> of the eval
     base text (source line k of specs/<item>.md) maps to the version's line whose words match,
     and each target's quote is read again from that line."""
@@ -308,7 +308,7 @@ def _feedback_count(client: httpx.Client, base: str, conversation: str) -> int:
         cursor = body["cursor"]
 
 
-def run_item(client: httpx.Client, base: str, name: str, timeout: float) -> dict:
+def run_item(client: httpx.Client, base: str, name: str, timeout: float) -> dict:  # noqa: C901, PLR0915
     """Upload the sketch into a new conversation and score the spec. An item with a base page in
     eval/specs/ is an annotation: the base page is uploaded and translated first (spec v1), then
     the annotated page follows with meta.annotates over the whole of spec v1. A notebook item

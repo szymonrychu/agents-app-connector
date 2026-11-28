@@ -40,9 +40,13 @@ packages = ["src/agents_app_connector"]
 [tool.pytest.ini_options]
 pythonpath = ["src", "tests"]
 asyncio_mode = "auto"
-addopts = "-q -p no:agents_common"
+addopts = "-q -p no:agents_common --strict-markers"
 markers = [
+    "unit: fast tests with no external services",
+    "integration: tests that need a real Postgres or other service",
     "e2e: end to end against the real app and admin processes, Postgres and the fakes",
+    "live: tests against live external systems",
+    "critical: guards a user-visible flow, data integrity or security; runs in the fast lane",
 ]
 
 [tool.ruff]
@@ -51,3 +55,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+extend-select = ["C90", "PLR0911", "PLR0912", "PLR0915", "RET", "ERA"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10

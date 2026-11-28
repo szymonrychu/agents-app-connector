@@ -31,7 +31,7 @@ class HandoffIn(BaseModel):
     session: str | PresetTarget
 
 
-def build_router(deps: PluginDeps) -> APIRouter:
+def build_router(deps: PluginDeps) -> APIRouter:  # noqa: C901
     router = APIRouter()
     pool = deps.pool
     settings = deps.settings

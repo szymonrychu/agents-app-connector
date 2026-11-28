@@ -73,7 +73,7 @@ async def pair(admin, api):
     return exchanged.json()["token"], created.json()["device_id"]
 
 
-async def test_upload_to_spec_to_feedback_to_handoff(
+async def test_upload_to_spec_to_feedback_to_handoff(  # noqa: PLR0915
     pool, settings, store, orchestrator, fake, preset, conn
 ):
     other_preset = fake.add_preset("review-agent")

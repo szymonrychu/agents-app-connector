@@ -613,7 +613,7 @@ def _task_operation(operation: dict[str, Any], method: str, local: str) -> None:
         }
 
 
-def build_openapi() -> dict[str, Any]:
+def build_openapi() -> dict[str, Any]:  # noqa: C901, PLR0912
     device, admin = (app.openapi() for app in _apps())
     paths: dict[str, Any] = {**admin["paths"], **device["paths"]}
     schemas: dict[str, Any] = {**admin["components"]["schemas"], **device["components"]["schemas"]}
@@ -672,7 +672,7 @@ def build_openapi() -> dict[str, Any]:
     schemas.update(ERROR_SCHEMAS)
     schemas.update(EXTRA_SCHEMAS)
     schemas.update(_model_schemas())
-    doc = {
+    return {
         "openapi": device["openapi"],
         "info": {
             "title": "agents-app-connector",
@@ -688,7 +688,6 @@ def build_openapi() -> dict[str, Any]:
             "securitySchemes": {"deviceToken": {"type": "http", "scheme": "bearer"}},
         },
     }
-    return doc
 
 
 def export() -> str:

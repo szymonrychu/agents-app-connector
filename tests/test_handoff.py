@@ -7,6 +7,8 @@ from agents_app_connector.db import specs
 from agents_app_connector.tracker import Tracker
 from agents_app_connector.worker import Worker
 
+pytestmark = pytest.mark.critical
+
 SPEC = "---\nid: a\ntitle: T\n---\n# T"
 
 

@@ -7,6 +7,8 @@ from agents_app_connector.api.device import create_device_app
 from agents_app_connector.db import device_tokens, devices
 from agents_app_connector.plugins.sketch.router import build_router
 
+pytestmark = pytest.mark.critical
+
 PREFIX = "/app/v1/sketch"
 CONFIG = {
     "max_long_edge_px": 1568,

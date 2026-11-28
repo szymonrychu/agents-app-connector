@@ -9,6 +9,8 @@ from PIL import Image
 from agents_app_connector.api.errors import ApiError
 from agents_app_connector.images import validate_png, validate_strokes
 
+pytestmark = pytest.mark.critical
+
 KW = {"max_long_edge": 1568, "min_edge": 200, "max_bytes": 6291456}
 
 

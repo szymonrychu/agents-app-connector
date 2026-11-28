@@ -3,11 +3,14 @@
 import asyncio
 import uuid
 
+import pytest
 from helpers import bearer, layout, paired, rows
 from test_api_sketches_layout import BASE, BASE_LAYOUT, conv_with_base, send
 from test_translator_tools import call, mcp, sessions, worker  # noqa: F401  (fixtures)
 
 from agents_app_connector.db import specs
+
+pytestmark = pytest.mark.critical
 
 V2 = BASE + "third\n"
 V2_LAYOUT = {

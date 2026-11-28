@@ -22,6 +22,8 @@ from helpers import (
 from agents_app_connector.db import device_tokens
 from agents_app_connector.plugins.sketch import router as sketch_router
 
+pytestmark = pytest.mark.critical
+
 
 async def test_upload_202_queues(device_api, token, conn, store):
     data = png()

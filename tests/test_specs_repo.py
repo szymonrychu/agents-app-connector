@@ -6,6 +6,8 @@ from helpers import paired
 
 from agents_app_connector.db import conversations, specs
 
+pytestmark = pytest.mark.critical
+
 
 async def conv(conn):
     dev, _ = await paired(conn, "sketch", "boox")

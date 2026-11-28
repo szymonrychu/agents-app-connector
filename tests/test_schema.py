@@ -3,6 +3,8 @@ import uuid
 import psycopg
 import pytest
 
+pytestmark = pytest.mark.critical
+
 TABLES = {
     "devices": "writer: admin",
     "device_tokens": "writer: app",

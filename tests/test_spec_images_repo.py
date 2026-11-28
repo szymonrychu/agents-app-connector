@@ -18,7 +18,7 @@ async def _image(conn, dev, cid):
         text=None,
         meta={},
     )
-    att = await attachments.insert(
+    return await attachments.insert(
         conn,
         attachments.NewAttachment(
             inbound_id=iid,
@@ -32,7 +32,6 @@ async def _image(conn, dev, cid):
             expires_at=None,
         ),
     )
-    return att
 
 
 async def test_add_get_missing(conn):

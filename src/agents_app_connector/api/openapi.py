@@ -672,7 +672,7 @@ def build_openapi() -> dict[str, Any]:
     schemas.update(ERROR_SCHEMAS)
     schemas.update(EXTRA_SCHEMAS)
     schemas.update(_model_schemas())
-    doc = {
+    return {
         "openapi": device["openapi"],
         "info": {
             "title": "agents-app-connector",
@@ -688,7 +688,6 @@ def build_openapi() -> dict[str, Any]:
             "securitySchemes": {"deviceToken": {"type": "http", "scheme": "bearer"}},
         },
     }
-    return doc
 
 
 def export() -> str:

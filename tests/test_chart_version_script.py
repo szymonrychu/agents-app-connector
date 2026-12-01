@@ -24,7 +24,8 @@ def script_tree(tmp_path: Path) -> Path:
 @pytest.mark.parametrize(
     ("args", "code", "out"),
     [
-        (["branch", "main", "abcdef1234567"], 0, "0.4.2-main.abcdef1"),
+        (["branch", "main", "abcdef1234567"], 0, "0.4.2-main.gabcdef1"),
+        (["branch", "main", "0089921abcdef"], 0, "0.4.2-main.g0089921"),
         (["tag", "v0.4.2", "abcdef1234567"], 2, ""),
         (["tag", "v9.9.9", "abcdef1234567"], 2, ""),
         (["branch", "feature", "abcdef1234567"], 2, ""),

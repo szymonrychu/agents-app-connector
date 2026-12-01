@@ -216,8 +216,10 @@ List tasks. Query (all optional, passed through): `status` (`active` default, `d
 
 ### `POST /app/v1/sketch/tasks`
 
-Create a task: `{kind, title, body?, labels?, client_key}`. 201, or 200 when `client_key` was
-already used (a retry returns the same task).
+Create a task: `{kind, title, body?, labels?, spec?, client_key}`. `spec` is a spec key (S-123),
+required by the taskboard for `kind=task` and exempt for `kind=idea`; it is forwarded unchanged,
+and a 422 `spec_required` comes back in the taskboard error shape. 201, or 200 when `client_key`
+was already used (a retry returns the same task).
 
 ### `GET /app/v1/sketch/tasks/stream`
 

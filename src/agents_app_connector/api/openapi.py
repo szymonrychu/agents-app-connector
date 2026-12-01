@@ -330,7 +330,7 @@ OK: dict[tuple[str, str], tuple[str, str, str, dict[str, Any]]] = {
 
 # Request bodies of the task relay routes: JSON objects the taskboard validates.
 TASK_BODIES = {
-    ("post", "/tasks"): "{kind: task|idea, title (max 200), body?, labels?, client_key}",
+    ("post", "/tasks"): "{kind: task|idea, title (max 200), body?, labels?, spec, client_key}",
     ("patch", "/tasks/{key}"): "{version, labels?} or {version, body?}",
     ("post", "/tasks/{key}/comments"): "{body}",
     ("put", "/tasks/{key}/todo"): "{items: [{text (max 200, one line), status}]}",

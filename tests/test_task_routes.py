@@ -395,3 +395,13 @@ async def test_two_devices_share_one_upstream_subscription(make_stream_app, sse,
     for r in (a, b):
         assert '"key":"T-3"' in r.text.replace(" ", "")
     assert len(sse.requests) == 1
+
+
+async def test_create_forwards_spec_and_passes_spec_required_through(api, token, board):
+    body = {"kind": "task", "title": "t", "spec": "S-140", "client_key": "k"}
+    await api.post("/tasks", json=body, headers=bearer(token))
+    assert json.loads(board.last.content)["spec"] == "S-140"
+    err = {"error": {"code": "spec_required", "message": "a task needs a spec"}}
+    board.status, board.body = 422, err
+    r = await api.post("/tasks", json={"kind": "task", "title": "t"}, headers=bearer(token))
+    assert r.status_code == 422 and r.json() == err

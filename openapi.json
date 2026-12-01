@@ -2900,7 +2900,7 @@
             "application/json": {
               "schema": {
                 "additionalProperties": true,
-                "description": "{kind: task|idea, title (max 200), body?, labels?, client_key}",
+                "description": "{kind: task|idea, title (max 200), body?, labels?, spec, client_key}",
                 "type": "object"
               }
             }

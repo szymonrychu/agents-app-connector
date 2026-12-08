@@ -2863,7 +2863,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {
@@ -2900,7 +2900,7 @@
             "application/json": {
               "schema": {
                 "additionalProperties": true,
-                "description": "{kind: task|idea, title (max 200), body?, labels?, spec, client_key}",
+                "description": "{kind: task|idea, title (max 200), body?, labels?, spec (required for every kind, ideas included; a spec key like S-123), client_key}; 422 spec_required without spec",
                 "type": "object"
               }
             }
@@ -2955,7 +2955,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {
@@ -3139,7 +3139,7 @@
             "application/json": {
               "schema": {
                 "additionalProperties": true,
-                "description": "{version, labels?} or {version, body?}",
+                "description": "{version, labels?} or {version, body?} or {version, spec?, project?, status?}; spec is a spec key like S-123 and can never be set to null; a project move needs a spec; moving a spec-less task to open or in_progress is refused; 422 spec_required in those cases",
                 "type": "object"
               }
             }
@@ -3228,7 +3228,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {
@@ -3350,7 +3350,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {
@@ -3497,7 +3497,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {
@@ -3619,7 +3619,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {
@@ -3749,7 +3749,7 @@
                 }
               }
             },
-            "description": "invalid request (taskboard body, or invalid_request)"
+            "description": "invalid request (taskboard body, e.g. spec_required, or invalid_request)"
           },
           "429": {
             "content": {

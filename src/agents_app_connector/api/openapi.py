@@ -75,7 +75,7 @@ TASK_ERRORS = {
     409: "the decision was already answered (already_answered, taskboard body)",
     412: "the task changed since it was read (stale_version, taskboard body)",
     413: "request body over 256 KiB (payload_too_large)",
-    422: "invalid request (taskboard body, or invalid_request)",
+    422: "invalid request (taskboard body, e.g. spec_required, or invalid_request)",
     429: ERRORS[429],
     503: (
         "the taskboard did not answer in JSON (taskboard_unavailable), no taskboard is "
@@ -330,8 +330,16 @@ OK: dict[tuple[str, str], tuple[str, str, str, dict[str, Any]]] = {
 
 # Request bodies of the task relay routes: JSON objects the taskboard validates.
 TASK_BODIES = {
-    ("post", "/tasks"): "{kind: task|idea, title (max 200), body?, labels?, spec, client_key}",
-    ("patch", "/tasks/{key}"): "{version, labels?} or {version, body?}",
+    ("post", "/tasks"): (
+        "{kind: task|idea, title (max 200), body?, labels?, spec (required for every kind, "
+        "ideas included; a spec key like S-123), client_key}; 422 spec_required without spec"
+    ),
+    ("patch", "/tasks/{key}"): (
+        "{version, labels?} or {version, body?} or {version, spec?, project?, status?}; "
+        "spec is a spec key like S-123 and can never be set to null; a project move needs a "
+        "spec; moving a spec-less task to open or in_progress is refused; "
+        "422 spec_required in those cases"
+    ),
     ("post", "/tasks/{key}/comments"): "{body}",
     ("put", "/tasks/{key}/todo"): "{items: [{text (max 200, one line), status}]}",
     ("patch", "/tasks/{key}/todo/{item_id}"): "{status: todo|inprogress|done}",

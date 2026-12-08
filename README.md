@@ -216,8 +216,8 @@ List tasks. Query (all optional, passed through): `status` (`active` default, `d
 
 ### `POST /app/v1/sketch/tasks`
 
-Create a task: `{kind, title, body?, labels?, spec?, client_key}`. `spec` is a spec key (S-123),
-required by the taskboard for `kind=task` and exempt for `kind=idea`; it is forwarded unchanged,
+Create a task: `{kind, title, body?, labels?, spec, client_key}`. `spec` is a spec key (S-123),
+required by the taskboard for every kind, ideas included; it is forwarded unchanged,
 and a 422 `spec_required` comes back in the taskboard error shape. 201, or 200 when `client_key`
 was already used (a retry returns the same task).
 
@@ -234,8 +234,10 @@ One task with decisions, todo, comments and events. 404 for an unknown task.
 
 ### `PATCH /app/v1/sketch/tasks/{key}`
 
-Edit a task: `{version, labels}` or `{version, body}`. 412 `stale_version` when the task changed
-since it was read.
+Edit a task: `{version, labels}`, `{version, body}` or a body that sets `spec` (a spec key) or
+moves the project. The taskboard rejects a null `spec`, a project move without a spec, and moving
+a spec-less task to open or in_progress, each as 422 `spec_required` (relayed unchanged). 412
+`stale_version` when the task changed since it was read.
 
 ### `POST /app/v1/sketch/tasks/{key}/comments`
 
